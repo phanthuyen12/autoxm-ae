@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'vue-sonner/style.css';
+@import './automations.css';
+@import './json-viewer.css';
+@import './professional-theme.css';
+@plugin '@tailwindcss/typography';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Dark mode is intentionally disabled to match the marketing site
+   (which is light-only). Tailwind v4 defaults `dark:` to the
+   `prefers-color-scheme: dark` media query, so without this override
+   the OS theme would still flip preview internals to dark. Pin the
+   variant to a `.dark` class that we never apply. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+:root {
+  /* AETrading design system — warm cream + ink + signature gold.
+     Mirrors the marketing site (~/Herd/trypost-site) so the app and the
+     site share one identity. All structural borders are ink-black. */
+  --background: #faf8f5;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #f5b800;
+  --primary-foreground: #0a0a0a;
+  --secondary: #f4f4f0;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f4f4f0;
+  --muted-foreground: #52525b;
+  --accent: #fef3c7;
+  --accent-foreground: #713f12;
+  --destructive: #e54b4f;
+  --destructive-foreground: #ffffff;
+  --success: #16a34a;
+  --error: #e54b4f;
+  --warning: #d97706;
+  --info: #2563eb;
+  --border: #d8dadd;
+  --input: #c9cdd2;
+  --ring: #d6a100;
+  --chart-1: #f5b800;
+  --chart-2: #facc15;
+  --chart-3: #fde047;
+  --chart-4: #ca8a04;
+  --chart-5: #713f12;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #f5b800;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #fef3c7;
+  --sidebar-accent-foreground: #713f12;
+  --sidebar-border: #d8dadd;
+  --sidebar-ring: #d6a100;
+  --font-sans: Figtree, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, Cambria,
+    'Times New Roman', Times, serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, Cambria,
+    'Times New Roman', Times, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --radius: 0.625rem;
+  /* Restrained application shadows with low contrast and natural depth. */
+  --shadow-2xs: 0 1px 1px rgb(15 23 42 / 0.03);
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.07);
+  --shadow: 0 2px 4px rgb(15 23 42 / 0.07);
+  --shadow-md: 0 3px 8px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 6px 16px rgb(15 23 42 / 0.09);
+  --shadow-xl: 0 8px 24px rgb(15 23 42 / 0.1);
+  --shadow-2xl: 0 12px 32px rgb(15 23 42 / 0.11);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+@theme inline {
+  /* Keep existing violet utility names working while rendering AETrading gold. */
+  --color-violet-50: #fffbeb;
+  --color-violet-100: #fef3c7;
+  --color-violet-200: #fde68a;
+  --color-violet-300: #fcd34d;
+  --color-violet-400: #fbbf24;
+  --color-violet-500: #f59e0b;
+  --color-violet-600: #d97706;
+  --color-violet-700: #b45309;
+  --color-violet-800: #92400e;
+  --color-violet-900: #78350f;
+  --color-violet-950: #451a03;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+/* The supplied AETrading mark contains white lettering, so give light-theme
+   placements a permanent ink backing while preserving its transparent PNG. */
+img[src$='/images/trypost/logo-light.png'],
+img[src$='/images/trypost/aetrading-logo.png'] {
+  box-sizing: content-box;
+  border-radius: 0.5rem;
+  background-color: #0a0a0a;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Site headline + container utility classes — mirrors trypost-site's
+   `assets/css/utility-patterns.css`. Use `.h1`/.h2`/.h3` for serif
+   display headlines (Instrument Serif) instead of stacking Tailwind
+   text-* utilities. */
+.h1 {
+  font-family: var(--font-display);
+  @apply text-4xl sm:text-5xl lg:text-7xl xl:text-[5.5rem] font-normal tracking-tight leading-[1.05];
+}
+
+.h2 {
+  font-family: var(--font-display);
+  @apply text-pretty text-3xl font-normal tracking-tight leading-[1.1] sm:text-5xl;
+}
+
+.h3 {
+  font-family: var(--font-display);
+  @apply text-pretty text-2xl font-normal tracking-tight sm:text-4xl;
+}
+
+.trypost-container {
+  @apply relative max-w-7xl w-full flex-1 mx-auto flex flex-col justify-center;
+}

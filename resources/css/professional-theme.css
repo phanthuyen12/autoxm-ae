@@ -1,0 +1,26 @@
+/* Shared professional treatment for the entire authenticated application. */
+[class*='border-2'],
+[class*='border-4'] {
+  border-width: 1px !important;
+}
+
+[data-slot='button'] {
+  transition-duration: 100ms !important;
+}
+
+[data-slot='button']:hover {
+  box-shadow: var(--shadow-xs);
+}
+
+[class*='animate-']:not(.animate-spin) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
